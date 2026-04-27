@@ -1,0 +1,47 @@
+[project]
+name = "captcha-detector"
+version = "0.1.0"
+description = "YOLO26-based 3x3 captcha grid classifier (inference)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.13"
+authors = [{ name = "Hoa", email = "khongcoid3197@gmail.com" }]
+keywords = ["captcha", "yolo", "yolo26", "image-classification", "ultralytics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "ultralytics>=8.4.0",
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.4.0"]
+
+[project.urls]
+Homepage = "https://github.com/hoahoa3197/captcha-detector"
+Issues = "https://github.com/hoahoa3197/captcha-detector/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/captcha_detector"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/captcha_detector", "models/best.pt", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
